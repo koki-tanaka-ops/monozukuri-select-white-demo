@@ -281,7 +281,7 @@ ul { list-style: none; }
 .pill-btn--white {
   background: #fff;
   border-color: rgb(var(--fg));
-  color: var(--paper);
+  color: #0C0E13;
 }
 .pill-btn--white:hover { background: rgba(var(--fg), 0.88); border-color: rgba(var(--fg), 0.88); }
 
@@ -732,7 +732,7 @@ body.drawer-open { overflow: hidden; }
 .pagehead__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .pagehead__tag {
   background: rgba(var(--fg), 0.92);
-  color: var(--paper);
+  color: #0C0E13;
   font-size: 11.5px;
   font-weight: 700;
   border-radius: 5px;
@@ -832,7 +832,7 @@ body.drawer-open { overflow: hidden; }
 .vfeature__dur {
   flex: none;
   background: rgba(var(--fg), 0.92);
-  color: var(--paper);
+  color: #0C0E13;
   font-family: var(--font-en);
   font-size: 11px;
   font-weight: 500;
@@ -1128,7 +1128,7 @@ body.drawer-open { overflow: hidden; }
   border-radius: 50%;
   border: none;
   background: rgba(var(--fg), 0.92);
-  color: var(--paper);
+  color: #0C0E13;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
@@ -1172,7 +1172,7 @@ body.modal-open { overflow: hidden; }
   border-radius: 50%;
   border: 1px solid var(--line);
   background: #fff;
-  color: var(--paper);
+  color: #0C0E13;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1227,7 +1227,7 @@ body.modal-open { overflow: hidden; }
   align-items: center;
   gap: 6px;
   background: rgba(var(--fg), 0.92);
-  color: var(--paper);
+  color: #0C0E13;
   font-size: 11px;
   font-weight: 700;
   border-radius: 50px;
@@ -1891,6 +1891,11 @@ body.drawer-open .menu-btn span { background: #fff; }
 
 /* ヘッダーは最初から白い面にする（写真のスライドの上でもメニューが読めるように） */
 .header { background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+/* 点検の指摘（12/21）：白い面の上で消えていた部品 */
+.atm__chart svg text { fill: var(--ink); }                 /* 職場の雰囲気の六角形のラベル */
+.ocarousel__nav, .pill-btn--white, .dualcta__card--grad .pill-btn { border-color: var(--line); }
+.share a:hover, .share button:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 </style></head>
 <body class="wp-singular companies-template-default single single-companies postid-29 wp-theme-jimoto-select page--company-detail">
 

@@ -281,7 +281,7 @@ ul { list-style: none; }
 .pill-btn--white {
   background: #fff;
   border-color: rgb(var(--fg));
-  color: var(--paper);
+  color: #0C0E13;
 }
 .pill-btn--white:hover { background: rgba(var(--fg), 0.88); border-color: rgba(var(--fg), 0.88); }
 
@@ -734,7 +734,7 @@ body.drawer-open { overflow: hidden; }
 }
 .chip--know { background: var(--accent-dim); color: var(--accent-strong); }
 .chip--local { background: var(--mist); color: var(--ink-soft); }
-.chip--interview { background: rgba(var(--fg), 0.92); color: var(--paper); }
+.chip--interview { background: rgba(var(--fg), 0.92); color: #0C0E13; }
 
 /* アイキャッチ無し投稿のフォールバック（グレー面 + カテゴリ名） */
 .thumb-ph {
@@ -888,7 +888,7 @@ body.drawer-open { overflow: hidden; }
 .arthead__meta { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
 .arthead__chip {
   background: rgba(var(--fg), 0.92);
-  color: var(--paper);
+  color: #0C0E13;
   font-size: 12px;
   font-weight: 700;
   border-radius: 50px;
@@ -1142,7 +1142,7 @@ body.drawer-open { overflow: hidden; }
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
-.share a:hover, .share button:hover { background: #fff; border-color: rgb(var(--fg)); color: var(--paper); }
+.share a:hover, .share button:hover { background: #fff; border-color: rgb(var(--fg)); color: #0C0E13; }
 /* URLコピー完了フィードバック（blog.js が .is-copied を1.6秒付与） */
 .share__copy { position: relative; }
 .share__copy.is-copied { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
@@ -1153,7 +1153,7 @@ body.drawer-open { overflow: hidden; }
   left: 50%;
   transform: translateX(-50%);
   background: #fff;
-  color: var(--paper);
+  color: #0C0E13;
   font-size: 11px;
   font-weight: 700;
   border-radius: 6px;
@@ -1211,7 +1211,7 @@ body.drawer-open { overflow: hidden; }
   align-items: center;
   gap: 10px;
   background: #fff;
-  color: var(--paper);
+  color: #0C0E13;
   font-size: 12.5px;
   font-weight: 700;
   border-radius: 50px;
@@ -1674,6 +1674,11 @@ body.drawer-open .menu-btn span { background: #fff; }
 
 /* ヘッダーは最初から白い面にする（写真のスライドの上でもメニューが読めるように） */
 .header { background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+/* 点検の指摘（12/21）：白い面の上で消えていた部品 */
+.atm__chart svg text { fill: var(--ink); }                 /* 職場の雰囲気の六角形のラベル */
+.ocarousel__nav, .pill-btn--white, .dualcta__card--grad .pill-btn { border-color: var(--line); }
+.share a:hover, .share button:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 </style></head>
 <body class="wp-singular post-template-default single single-post postid-1212 single-format-standard wp-theme-jimoto-select page--blog">
 

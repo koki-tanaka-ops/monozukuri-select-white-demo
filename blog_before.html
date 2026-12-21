@@ -1296,6 +1296,16 @@ body.drawer-open { overflow: hidden; }
   .artlist__copy { font-size: 15px; }
   .artlist .compcard__arw { display: flex; width: 34px; height: 34px; }
 }
+
+/* ============ 記事の下に固定の「工場見学できる会社を見る」（2026-12-21 KT-592） ============
+   記事の頭の画像を過ぎたら出し、最後の会社カード・フッターが見えている間は隠す（blog.js）。パソコンも同じ帯（右下に浮かせるとサイドバーの箱に重なるため） */
+.kfix { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; justify-content: center; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: rgba(12, 14, 19, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .3s ease; }
+.kfix.is-shown { transform: none; }
+.kfix__btn { width: 100%; max-width: 420px; justify-content: center; }
+@media (max-width: 780px) {
+  .kfix { padding: 10px var(--sp-side, 20px) calc(10px + env(safe-area-inset-bottom)); }
+  .kfix__btn { max-width: none; padding: 12px 22px; }
+}
 </style>
 <style>/* ============================================================
    スマホ専用の構成と文字の大きさ（2026-11-14 KT-327・B案「探すを先に、読むところは短く」）
