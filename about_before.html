@@ -1242,6 +1242,8 @@ body.drawer-open { overflow: hidden; }
 /* 企業一覧・企業ページの上の余白（今は見出しの下に空きが大きい） */
 @media (max-width: 780px) {
   .pagehead { padding: 100px 0 48px !important; }
+  /* 2026-12-21 KT-589：記事一覧・お知らせ・お問い合わせ・とは は本体が 56px 重なり、説明文の2行目が隠れていた */
+  .pagehead:has(+ .blogbody), .pagehead:has(+ .newsbody), .pagehead:has(+ .contactbody), .pagehead:has(+ .svcbody) { padding-bottom: 84px !important; }
   .listbody { padding-top: 28px !important; }
   /* 企業ページ：本体は見出しに 56px 重なるので、見出しの下は重なり＋24px 空ける */
   .pagehead:has(+ .detailbody) { padding-bottom: 84px !important; }
