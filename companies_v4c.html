@@ -1566,6 +1566,35 @@ body { background: #F2F5F9 !important; }
   .ambx__photo { width: 118%; margin-left: -18%; }
   .ambx__photo img { width: 100%; max-width: none; height: auto; max-height: none; }
 }
+
+/* ---- スマホの最初の画面：探す欄を小さくして、宮本さんの顔と写真を見せる（12/24 晃輝さん） ----
+   写真は上から 470px の帯に固定。見出しは写真の上、探す欄は写真の下の端に少しかかる位置から */
+@media (max-width: 780px) {
+  .hero__bg, .hero__shade { height: 470px !important; bottom: auto !important; }
+  .hero__frame { background: #fff !important; }
+  .hero__inner { padding-top: 92px !important; padding-bottom: 18px !important; }
+  .hero__tag { margin-bottom: 0; }
+  .hs { margin-top: 150px !important; padding: 12px 12px 10px !important; border-radius: 12px !important; box-shadow: 0 14px 30px -16px rgba(11, 30, 61, .45); }
+  .hs__head { font-size: 13px !important; margin-bottom: 8px !important; }
+  .hs__lbl { display: none !important; }
+  .hs__fields { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  .hs__fields > .hs__f:first-child { grid-column: auto !important; }
+  .hs__f select { height: 42px !important; font-size: 13.5px !important; }
+  /* くわしい職種は、職種を選んでから出す */
+  .hs__f--sub:has(select:disabled) { display: none !important; }
+  .hs__f--sub { grid-column: 1 / -1 !important; }
+  .hs__btn { height: 44px !important; font-size: 15px !important; }
+  /* こだわり・人気の条件は横に流す1行に */
+  .hs__chips, .v3-quick { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin-top: 8px !important; padding-bottom: 2px; }
+  .hs__chips::-webkit-scrollbar, .v3-quick::-webkit-scrollbar { display: none; }
+  .hs__chip, .v3-quick a { flex: 0 0 auto; white-space: nowrap; font-size: 12px !important; padding: 5px 10px !important; }
+  .hs__chipslbl, .v3-quick b { flex: 0 0 auto; white-space: nowrap; }
+  .hs__about { margin-top: 10px !important; }
+}
+@media (max-width: 780px) {
+  /* 宮本さんは見出しの下の右側に置く（全面に敷くと顔が大きくなり、見出しと探す欄にかかるため） */
+  .hero__ambphoto { inset: auto !important; top: 138px !important; left: 0 !important; width: 100% !important; height: 360px !important; object-position: 66% 28% !important; }
+}
 </style></head>
 <body class="archive post-type-archive post-type-archive-companies wp-theme-jimoto-select page--companies">
 
