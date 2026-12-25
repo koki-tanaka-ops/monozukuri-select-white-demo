@@ -2753,6 +2753,65 @@ body.drawer-open .menu-btn span { background: #fff; }
   .v5-opts--col .v5-opt { width: 100%; }
   html.v5-lock, html.v5-lock body { overflow: hidden; }
 }
+
+/* ---- 12/25 案A：とは？＋ご利用の流れ → 「できること3つ」の1段（晃輝さん） ---- */
+.br-pc { display: inline; }
+.v6-intro .aboutx__title { margin-bottom: 18px; }
+.v6-intro .sec-eyebrow { letter-spacing: .16em; }
+.v6-can { max-width: 1160px; margin: 52px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left; }
+.v6-card { background: #fff; border: 1px solid rgba(11, 30, 61, .12); border-radius: 14px; overflow: hidden; padding: 0 0 26px; box-shadow: 0 6px 18px rgba(11, 30, 61, .05); }
+.v6-vis { position: relative; display: block; height: 196px; background: #F3F6FA; border-bottom: 1px solid rgba(11, 30, 61, .08); overflow: hidden; }
+.v6-vis--movie img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.v6-vis--movie:hover img { transform: scale(1.03); }
+.v6-play { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(11, 30, 61, .82); color: #fff; display: grid; place-items: center; }
+.v6-play svg { margin-left: 3px; }
+.v6-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 14px 9px; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(transparent, rgba(11, 30, 61, .78)); }
+.v6-vis--table { padding: 16px 18px; }
+.v6-tbl-h { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: #0B1E3D; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.v6-tbl-h span { font-size: 11px; font-weight: 500; color: #6A6E78; }
+.v6-tbl { margin: 0; display: grid; grid-template-columns: 84px 1fr; background: #fff; border: 1px solid rgba(11, 30, 61, .14); border-radius: 8px; overflow: hidden; font-size: 12px; line-height: 1.45; }
+.v6-tbl dt, .v6-tbl dd { margin: 0; padding: 7px 10px; border-top: 1px solid rgba(11, 30, 61, .08); }
+.v6-tbl dt:first-of-type, .v6-tbl dt:first-of-type + dd { border-top: 0; }
+.v6-tbl dt { white-space: nowrap; background: #EEF2F8; color: #0B1E3D; font-weight: 700; }
+.v6-tbl dd { color: #2B3445; }
+.v6-vis--btn { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 0 22px; }
+.v6-b { width: 100%; max-width: 260px; text-align: center; border-radius: 999px; padding: 12px 10px; font-size: 14px; font-weight: 800; }
+.v6-b--main { background: #0B1E3D; color: #fff; }
+.v6-b--sub { background: #fff; color: #0B1E3D; border: 1.5px solid #0B1E3D; }
+.v6-b-note { font-size: 11px; color: #6A6E78; }
+.v6-no { margin: 20px 24px 4px; font-family: "Inter", sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .12em; color: #B8890F; }
+.v6-h { margin: 0 24px 10px; font-size: 18px; line-height: 1.5; font-weight: 800; color: #0B1E3D; }
+.v6-h, .v6-t { max-width: none !important; text-wrap: wrap; }
+.v6-t { margin: 0 24px; font-size: 14px; line-height: 1.85; color: #4A5263; }
+.v6-ex { margin: 8px 24px 0; font-size: 12px; color: #6A6E78; }
+.v6-vis--movie { background: #0B1E3D; }
+.v6-note { margin: 30px auto 0; text-align: center; font-size: 13.5px; color: #4A5263; }
+.v6-note a { color: #0B1E3D; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.v6-cta { display: flex; justify-content: center; margin-top: 24px; }
+@media (max-width: 980px) and (min-width: 781px) {
+  .v6-can { gap: 14px; }
+  .v6-h { font-size: 16px; margin: 0 18px 8px; } .v6-t { margin: 0 18px; font-size: 13px; } .v6-no { margin: 16px 18px 4px; }
+  .v6-vis { height: 250px; }
+  .v6-vis--movie img { object-fit: contain; }
+  .v6-ex { margin: 6px 18px 0; }
+  .v6-tbl { grid-template-columns: 70px 1fr; font-size: 11px; }
+}
+@media (max-width: 780px) {
+  .br-pc { display: none; }
+  .v6-can { grid-template-columns: 1fr; gap: 14px; margin-top: 26px; }
+  .v6-card { padding-bottom: 20px; }
+  .v6-vis { height: auto; }
+  .v6-vis--movie { aspect-ratio: 16 / 8; }
+  .v6-vis--table { padding: 14px; }
+  .v6-vis--btn { padding: 18px 20px 14px; }
+  .v6-b { padding: 11px 10px; font-size: 14px; }
+  .v6-no { margin: 16px 18px 2px; }
+  .v6-h { margin: 0 18px 6px; font-size: 17px; }
+  .v6-t { margin: 0 18px; font-size: 14px; line-height: 1.8; }
+  .v6-ex { margin: 6px 18px 0; }
+  .v6-note { text-align: left; margin-top: 20px; font-size: 13px; }
+  .v6-cta { justify-content: flex-start; }
+}
 </style></head>
 <body class="home wp-singular page-template-default page page-id-21 wp-theme-jimoto-select page--top page--companies">
 
@@ -3339,63 +3398,53 @@ body.drawer-open .menu-btn span { background: #fff; }
 <section class="aboutx" id="about" data-header="dark">
   <div class="aboutx__wrap">
 
-    <div class="aboutx__intro">
+    <div class="aboutx__intro v6-intro">
       <div>
-        <p class="sec-eyebrow reveal">About</p>
-        <h2 class="aboutx__title aboutx__title--jp reveal">ものづくり<br class="br-sp">セレクト100とは？</h2>
-        <p class="aboutx__lead reveal">
-          地元の製造業の求人を、<br>エリアと職種から探せる求人サイトです。
-        </p>
-        <p class="aboutx__lead aboutx__lead--gap reveal">
-          取材した会社は、社長のメッセージや若手社員の1日、<br>職場の様子を動画で紹介しています。<br>
-                    求人票では伝わらない<br class="br-sp">「その会社の雰囲気」を、<br class="br-sp">応募する前に確かめられます。
-        </p>
-        <p class="aboutx__lead aboutx__lead--gap reveal">
-          応募は無料・会員登録なし。<br>気になる会社には、このサイトから<br class="br-sp">そのまま応募できます。
-        </p>
-        <div class="aboutx__cta reveal reveal--d1">
-          <a class="pill-btn pill-btn--frost" href="https://jimoto-syuusyoku.com/about/">
-            詳しく見る
-            <span class="arw"><svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M10 1.5 14.5 6 10 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
+        <p class="sec-eyebrow reveal">はじめての方へ</p>
+        <h2 class="aboutx__title aboutx__title--jp reveal">ものづくりセレクト100で<br>できること</h2>
+        <p class="aboutx__lead reveal">地元の製造業の求人を、エリアと職種から探せる求人サイトです。<br class="br-pc">応募・ご利用は無料です。</p>
+      </div>
+    </div>
+    <div class="v6-can">
+      <article class="v6-card reveal">
+        <a class="v6-vis v6-vis--movie" href="https://jimoto-syuusyoku.com/companies/kanagawa/atom-gkn/">
+          <img src="https://i.ytimg.com/vi/FFjkphKOLQE/mqdefault.jpg" alt="株式会社アトム技研の紹介動画" loading="lazy">
+          <span class="v6-play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        </a>
+        <p class="v6-no">01</p>
+        <h3 class="v6-h">入社前に、職場を<br class="br-pc">動画で見られる</h3>
+        <p class="v6-t">取材した会社は、社長の話や若手社員の1日、職場の様子を動画で紹介しています。</p>
+        <p class="v6-ex">例：株式会社アトム技研の紹介動画</p>
+      </article>
+      <article class="v6-card reveal reveal--d1">
+        <div class="v6-vis v6-vis--table" aria-label="募集要項の例">
+          <p class="v6-tbl-h">募集要項<span>例：株式会社アトム技研（回路設計エンジニア）</span></p>
+          <dl class="v6-tbl">
+            <dt>勤務地</dt><dd>神奈川県藤沢市</dd>
+            <dt>給与</dt><dd>月給23万円〜（新卒・第二新卒）</dd>
+            <dt>勤務時間</dt><dd>8:45〜17:30</dd>
+            <dt>休日・休暇</dt><dd>年間休日120日・完全週休2日制</dd>
+          </dl>
         </div>
-      </div>
+        <p class="v6-no">02</p>
+        <h3 class="v6-h">給与・勤務時間・休日を<br class="br-pc">同じ並びで見比べられる</h3>
+        <p class="v6-t">募集要項は、勤務地・給与・勤務時間・休日などを同じ並びで載せています。気になる会社どうしを比べやすくしています。</p>
+      </article>
+      <article class="v6-card reveal reveal--d2">
+        <div class="v6-vis v6-vis--btn" aria-hidden="true">
+          <span class="v6-b v6-b--main">応募する</span>
+          <span class="v6-b v6-b--sub">工場見学だけ申し込む</span>
+          <span class="v6-b-note">見学の申し込みは、受け付けている会社のみ</span>
+        </div>
+        <p class="v6-no">03</p>
+        <h3 class="v6-h">いきなり応募<br class="br-pc">しなくていい</h3>
+        <p class="v6-t">工場見学や説明会だけ申し込める会社もあります。会員登録はいりません。</p>
+      </article>
     </div>
-
-  </div>
-</section>
-
-<!-- ============ 数値セクション（2026-08-06 TOP-06・ドット背景 + 軽いアニメーション） ============ -->
-<section class="statsx" id="stats" data-header="dark">
-    <div class="dotfield dotfield--stats" aria-hidden="true">
-    <span class="dotfield__layer"></span>
-    <span class="dotfield__layer"></span>
-    <span class="dotfield__layer"></span>
-    <span class="dotfield__sweep"></span>
-  </div>
-  <div class="statsx__wrap">
-        <figure class="statsx__emblem reveal">
-      <img src="https://jimoto-syuusyoku.com/wp-content/themes/jimoto-select/assets/img/emblem.png?ver=0.27.14" alt="ものづくりセレクト100 認定エンブレム" loading="lazy">
-    </figure>
-    <div class="statsx__grid">
-      <p class="statsx__head reveal"><small>HOW TO USE</small>はじめての方へ　ご利用の流れ</p>
-      <div class="statsx__item v4-step reveal">
-        <div class="statsx__num"><span class="statsx__digits">01</span><small>探す</small></div>
-        <span class="statsx__line" aria-hidden="true"></span>
-        <div class="statsx__label"><b>エリアと職種で探す</b>働きたい地域と、やってみたい仕事から求人を探せます。</div>
-      </div>
-      <div class="statsx__item v4-step reveal reveal--d1">
-        <div class="statsx__num"><span class="statsx__digits">02</span><small>知る</small></div>
-        <span class="statsx__line" aria-hidden="true"></span>
-        <div class="statsx__label"><b>動画と募集要項で確かめる</b>仕事内容・給与・休日に加えて、職場の様子や働く人の声も見られます。</div>
-      </div>
-      <div class="statsx__item v4-step reveal reveal--d2">
-        <div class="statsx__num"><span class="statsx__digits">03</span><small>応募</small></div>
-        <span class="statsx__line" aria-hidden="true"></span>
-        <div class="statsx__label"><b>最短1分で応募</b>会員登録はいりません。工場見学だけ申し込める会社もあります。</div>
-      </div>
+    <p class="v6-note reveal">工場見学で見るところや聞くことは、<a href="https://jimoto-syuusyoku.com/blog/factory-tour-job-hunting/">製造業の就職ガイド</a>にまとめています。</p>
+    <div class="aboutx__cta v6-cta reveal">
+      <a class="pill-btn pill-btn--frost" href="https://jimoto-syuusyoku.com/about/">詳しく見る <span class="arw"><svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M10 1.5 14.5 6 10 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
-    <p class="statsx__note reveal">※ 応募・ご利用は無料です。応募のあとは、各社の担当者から連絡があります。</p>
   </div>
 </section>
 

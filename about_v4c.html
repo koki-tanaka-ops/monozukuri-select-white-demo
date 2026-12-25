@@ -1815,6 +1815,65 @@ body { background: #F2F5F9 !important; }
   .v5-opts--col .v5-opt { width: 100%; }
   html.v5-lock, html.v5-lock body { overflow: hidden; }
 }
+
+/* ---- 12/25 案A：とは？＋ご利用の流れ → 「できること3つ」の1段（晃輝さん） ---- */
+.br-pc { display: inline; }
+.v6-intro .aboutx__title { margin-bottom: 18px; }
+.v6-intro .sec-eyebrow { letter-spacing: .16em; }
+.v6-can { max-width: 1160px; margin: 52px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left; }
+.v6-card { background: #fff; border: 1px solid rgba(11, 30, 61, .12); border-radius: 14px; overflow: hidden; padding: 0 0 26px; box-shadow: 0 6px 18px rgba(11, 30, 61, .05); }
+.v6-vis { position: relative; display: block; height: 196px; background: #F3F6FA; border-bottom: 1px solid rgba(11, 30, 61, .08); overflow: hidden; }
+.v6-vis--movie img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.v6-vis--movie:hover img { transform: scale(1.03); }
+.v6-play { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(11, 30, 61, .82); color: #fff; display: grid; place-items: center; }
+.v6-play svg { margin-left: 3px; }
+.v6-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 14px 9px; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(transparent, rgba(11, 30, 61, .78)); }
+.v6-vis--table { padding: 16px 18px; }
+.v6-tbl-h { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: #0B1E3D; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.v6-tbl-h span { font-size: 11px; font-weight: 500; color: #6A6E78; }
+.v6-tbl { margin: 0; display: grid; grid-template-columns: 84px 1fr; background: #fff; border: 1px solid rgba(11, 30, 61, .14); border-radius: 8px; overflow: hidden; font-size: 12px; line-height: 1.45; }
+.v6-tbl dt, .v6-tbl dd { margin: 0; padding: 7px 10px; border-top: 1px solid rgba(11, 30, 61, .08); }
+.v6-tbl dt:first-of-type, .v6-tbl dt:first-of-type + dd { border-top: 0; }
+.v6-tbl dt { white-space: nowrap; background: #EEF2F8; color: #0B1E3D; font-weight: 700; }
+.v6-tbl dd { color: #2B3445; }
+.v6-vis--btn { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 0 22px; }
+.v6-b { width: 100%; max-width: 260px; text-align: center; border-radius: 999px; padding: 12px 10px; font-size: 14px; font-weight: 800; }
+.v6-b--main { background: #0B1E3D; color: #fff; }
+.v6-b--sub { background: #fff; color: #0B1E3D; border: 1.5px solid #0B1E3D; }
+.v6-b-note { font-size: 11px; color: #6A6E78; }
+.v6-no { margin: 20px 24px 4px; font-family: "Inter", sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .12em; color: #B8890F; }
+.v6-h { margin: 0 24px 10px; font-size: 18px; line-height: 1.5; font-weight: 800; color: #0B1E3D; }
+.v6-h, .v6-t { max-width: none !important; text-wrap: wrap; }
+.v6-t { margin: 0 24px; font-size: 14px; line-height: 1.85; color: #4A5263; }
+.v6-ex { margin: 8px 24px 0; font-size: 12px; color: #6A6E78; }
+.v6-vis--movie { background: #0B1E3D; }
+.v6-note { margin: 30px auto 0; text-align: center; font-size: 13.5px; color: #4A5263; }
+.v6-note a { color: #0B1E3D; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.v6-cta { display: flex; justify-content: center; margin-top: 24px; }
+@media (max-width: 980px) and (min-width: 781px) {
+  .v6-can { gap: 14px; }
+  .v6-h { font-size: 16px; margin: 0 18px 8px; } .v6-t { margin: 0 18px; font-size: 13px; } .v6-no { margin: 16px 18px 4px; }
+  .v6-vis { height: 250px; }
+  .v6-vis--movie img { object-fit: contain; }
+  .v6-ex { margin: 6px 18px 0; }
+  .v6-tbl { grid-template-columns: 70px 1fr; font-size: 11px; }
+}
+@media (max-width: 780px) {
+  .br-pc { display: none; }
+  .v6-can { grid-template-columns: 1fr; gap: 14px; margin-top: 26px; }
+  .v6-card { padding-bottom: 20px; }
+  .v6-vis { height: auto; }
+  .v6-vis--movie { aspect-ratio: 16 / 8; }
+  .v6-vis--table { padding: 14px; }
+  .v6-vis--btn { padding: 18px 20px 14px; }
+  .v6-b { padding: 11px 10px; font-size: 14px; }
+  .v6-no { margin: 16px 18px 2px; }
+  .v6-h { margin: 0 18px 6px; font-size: 17px; }
+  .v6-t { margin: 0 18px; font-size: 14px; line-height: 1.8; }
+  .v6-ex { margin: 6px 18px 0; }
+  .v6-note { text-align: left; margin-top: 20px; font-size: 13px; }
+  .v6-cta { justify-content: flex-start; }
+}
 </style></head>
 <body class="wp-singular page-template page-template-page-service page-template-page-service-php page page-id-23 wp-theme-jimoto-select page--service">
 

@@ -2205,6 +2205,65 @@ body.single-company, body[class*="company"] { background: #0B1E3D; }
   .v5-opts--col .v5-opt { width: 100%; }
   html.v5-lock, html.v5-lock body { overflow: hidden; }
 }
+
+/* ---- 12/25 案A：とは？＋ご利用の流れ → 「できること3つ」の1段（晃輝さん） ---- */
+.br-pc { display: inline; }
+.v6-intro .aboutx__title { margin-bottom: 18px; }
+.v6-intro .sec-eyebrow { letter-spacing: .16em; }
+.v6-can { max-width: 1160px; margin: 52px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left; }
+.v6-card { background: #fff; border: 1px solid rgba(11, 30, 61, .12); border-radius: 14px; overflow: hidden; padding: 0 0 26px; box-shadow: 0 6px 18px rgba(11, 30, 61, .05); }
+.v6-vis { position: relative; display: block; height: 196px; background: #F3F6FA; border-bottom: 1px solid rgba(11, 30, 61, .08); overflow: hidden; }
+.v6-vis--movie img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.v6-vis--movie:hover img { transform: scale(1.03); }
+.v6-play { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(11, 30, 61, .82); color: #fff; display: grid; place-items: center; }
+.v6-play svg { margin-left: 3px; }
+.v6-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 14px 9px; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(transparent, rgba(11, 30, 61, .78)); }
+.v6-vis--table { padding: 16px 18px; }
+.v6-tbl-h { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: #0B1E3D; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.v6-tbl-h span { font-size: 11px; font-weight: 500; color: #6A6E78; }
+.v6-tbl { margin: 0; display: grid; grid-template-columns: 84px 1fr; background: #fff; border: 1px solid rgba(11, 30, 61, .14); border-radius: 8px; overflow: hidden; font-size: 12px; line-height: 1.45; }
+.v6-tbl dt, .v6-tbl dd { margin: 0; padding: 7px 10px; border-top: 1px solid rgba(11, 30, 61, .08); }
+.v6-tbl dt:first-of-type, .v6-tbl dt:first-of-type + dd { border-top: 0; }
+.v6-tbl dt { white-space: nowrap; background: #EEF2F8; color: #0B1E3D; font-weight: 700; }
+.v6-tbl dd { color: #2B3445; }
+.v6-vis--btn { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 0 22px; }
+.v6-b { width: 100%; max-width: 260px; text-align: center; border-radius: 999px; padding: 12px 10px; font-size: 14px; font-weight: 800; }
+.v6-b--main { background: #0B1E3D; color: #fff; }
+.v6-b--sub { background: #fff; color: #0B1E3D; border: 1.5px solid #0B1E3D; }
+.v6-b-note { font-size: 11px; color: #6A6E78; }
+.v6-no { margin: 20px 24px 4px; font-family: "Inter", sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .12em; color: #B8890F; }
+.v6-h { margin: 0 24px 10px; font-size: 18px; line-height: 1.5; font-weight: 800; color: #0B1E3D; }
+.v6-h, .v6-t { max-width: none !important; text-wrap: wrap; }
+.v6-t { margin: 0 24px; font-size: 14px; line-height: 1.85; color: #4A5263; }
+.v6-ex { margin: 8px 24px 0; font-size: 12px; color: #6A6E78; }
+.v6-vis--movie { background: #0B1E3D; }
+.v6-note { margin: 30px auto 0; text-align: center; font-size: 13.5px; color: #4A5263; }
+.v6-note a { color: #0B1E3D; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.v6-cta { display: flex; justify-content: center; margin-top: 24px; }
+@media (max-width: 980px) and (min-width: 781px) {
+  .v6-can { gap: 14px; }
+  .v6-h { font-size: 16px; margin: 0 18px 8px; } .v6-t { margin: 0 18px; font-size: 13px; } .v6-no { margin: 16px 18px 4px; }
+  .v6-vis { height: 250px; }
+  .v6-vis--movie img { object-fit: contain; }
+  .v6-ex { margin: 6px 18px 0; }
+  .v6-tbl { grid-template-columns: 70px 1fr; font-size: 11px; }
+}
+@media (max-width: 780px) {
+  .br-pc { display: none; }
+  .v6-can { grid-template-columns: 1fr; gap: 14px; margin-top: 26px; }
+  .v6-card { padding-bottom: 20px; }
+  .v6-vis { height: auto; }
+  .v6-vis--movie { aspect-ratio: 16 / 8; }
+  .v6-vis--table { padding: 14px; }
+  .v6-vis--btn { padding: 18px 20px 14px; }
+  .v6-b { padding: 11px 10px; font-size: 14px; }
+  .v6-no { margin: 16px 18px 2px; }
+  .v6-h { margin: 0 18px 6px; font-size: 17px; }
+  .v6-t { margin: 0 18px; font-size: 14px; line-height: 1.8; }
+  .v6-ex { margin: 6px 18px 0; }
+  .v6-note { text-align: left; margin-top: 20px; font-size: 13px; }
+  .v6-cta { justify-content: flex-start; }
+}
 </style><style>@media (max-width: 780px) { .jimoto-select .v5-h { color: #fff; } }</style></head>
 <body class="wp-singular companies-template-default single single-companies postid-29 wp-theme-jimoto-select page--company-detail">
 
@@ -2333,7 +2392,7 @@ body.single-company, body[class*="company"] { background: #0B1E3D; }
                   </ul>
                 <div class="jobpoints__cta">
           <a class="pill-btn" href="https://jimoto-syuusyoku.com/apply-nipponham-factory/" target="_blank" rel="noopener noreferrer" data-track="apply" data-cta-pos="top" data-company-id="29">
-            最短1分で応募する            <span class="arw"><svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M10 1.5 14.5 6 10 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            応募する            <span class="arw"><svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M10 1.5 14.5 6 10 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
                     <a class="kengaku-btn" href="https://jimoto-syuusyoku.com/apply-nipponham-factory/?your-type=%E5%B7%A5%E5%A0%B4%E8%A6%8B%E5%AD%A6%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%81%AB%E5%8F%82%E5%8A%A0%E3%81%97%E3%81%9F%E3%81%84" target="_blank" rel="noopener noreferrer" data-track="apply" data-cta-pos="kengaku_top" data-company-id="29">工場見学だけ申し込む</a>
                   </div>
@@ -2356,9 +2415,9 @@ body.single-company, body[class*="company"] { background: #0B1E3D; }
 				<div class="atm__chart"><svg viewBox="0 0 380 330" role="img" aria-label="職場の雰囲気：チームで動く 5/5、にぎやか 4/5、教え方が手厚い 4/5、仕事の変化 3/5、若手が多い 3/5、任される 4/5"><polygon points="190.0,142.6 209.4,153.8 209.4,176.2 190.0,187.4 170.6,176.2 170.6,153.8" fill="none" stroke="#3B3F4A" stroke-width="1"/><polygon points="190.0,120.2 228.8,142.6 228.8,187.4 190.0,209.8 151.2,187.4 151.2,142.6" fill="none" stroke="#3B3F4A" stroke-width="1"/><polygon points="190.0,97.8 248.2,131.4 248.2,198.6 190.0,232.2 131.8,198.6 131.8,131.4" fill="none" stroke="#3B3F4A" stroke-width="1"/><polygon points="190.0,75.4 267.6,120.2 267.6,209.8 190.0,254.6 112.4,209.8 112.4,120.2" fill="none" stroke="#3B3F4A" stroke-width="1"/><polygon points="190.0,53.0 287.0,109.0 287.0,221.0 190.0,277.0 93.0,221.0 93.0,109.0" fill="rgba(255,255,255,.03)" stroke="#3B3F4A" stroke-width="1"/><line x1="190" y1="165" x2="190.0" y2="53.0" stroke="#3B3F4A" stroke-width="1"/><line x1="190" y1="165" x2="287.0" y2="109.0" stroke="#3B3F4A" stroke-width="1"/><line x1="190" y1="165" x2="287.0" y2="221.0" stroke="#3B3F4A" stroke-width="1"/><line x1="190" y1="165" x2="190.0" y2="277.0" stroke="#3B3F4A" stroke-width="1"/><line x1="190" y1="165" x2="93.0" y2="221.0" stroke="#3B3F4A" stroke-width="1"/><line x1="190" y1="165" x2="93.0" y2="109.0" stroke="#3B3F4A" stroke-width="1"/><polygon points="190.0,53.0 267.6,120.2 267.6,209.8 190.0,232.2 131.8,198.6 112.4,120.2" fill="rgba(58,141,224,.35)" stroke="#6FB0EE" stroke-width="2"/><circle cx="190.0" cy="53.0" r="3.5" fill="#6FB0EE"/><circle cx="267.6" cy="120.2" r="3.5" fill="#6FB0EE"/><circle cx="267.6" cy="209.8" r="3.5" fill="#6FB0EE"/><circle cx="190.0" cy="232.2" r="3.5" fill="#6FB0EE"/><circle cx="131.8" cy="198.6" r="3.5" fill="#6FB0EE"/><circle cx="112.4" cy="120.2" r="3.5" fill="#6FB0EE"/><text x="190.0" y="38.0" text-anchor="middle" font-size="15" font-weight="700" fill="#F5F5F5"><tspan x="190.0" dy="0">チームで動く</tspan></text><text x="300.9" y="106.0" text-anchor="start" font-size="15" font-weight="700" fill="#F5F5F5"><tspan x="300.9" dy="0">にぎやか</tspan></text><text x="300.9" y="225.0" text-anchor="start" font-size="15" font-weight="700" fill="#F5F5F5"><tspan x="300.9" dy="0">教え方が</tspan><tspan x="300.9" dy="18">手厚い</tspan></text><text x="190.0" y="304.0" text-anchor="middle" font-size="15" font-weight="700" fill="#F5F5F5"><tspan x="190.0" dy="0">仕事の変化</tspan></text><text x="79.1" y="225.0" text-anchor="end" font-size="15" font-weight="700" fill="#F5F5F5"><tspan x="79.1" dy="0">若手が</tspan><tspan x="79.1" dy="18">多い</tspan></text><text x="79.1" y="106.0" text-anchor="end" font-size="15" font-weight="700" fill="#F5F5F5"><tspan x="79.1" dy="0">任される</tspan></text></svg></div>
 			</section>
 						<div class="applyblock">
-				<p>入力は名前と連絡先などだけ。<br>最短1分で応募できます。</p>
+				<p>入力は名前と連絡先などだけ。<br>このページから応募できます。</p>
 				<a class="pill-btn" href="https://jimoto-syuusyoku.com/apply-nipponham-factory/" target="_blank" rel="noopener noreferrer" data-track="apply" data-cta-pos="requirements" data-company-id="29">
-					最短1分で応募する					<span class="arw"><svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M10 1.5 14.5 6 10 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+					応募する					<span class="arw"><svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M10 1.5 14.5 6 10 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 				</a>
 								<a class="kengaku-btn" href="https://jimoto-syuusyoku.com/apply-nipponham-factory/?your-type=%E5%B7%A5%E5%A0%B4%E8%A6%8B%E5%AD%A6%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%81%AB%E5%8F%82%E5%8A%A0%E3%81%97%E3%81%9F%E3%81%84" target="_blank" rel="noopener noreferrer" data-track="apply" data-cta-pos="kengaku_requirements" data-company-id="29">工場見学だけ申し込む</a>
 				<p class="kengaku-note">見学のあとで応募を決めても大丈夫です</p>
@@ -2395,7 +2454,7 @@ body.single-company, body[class*="company"] { background: #0B1E3D; }
 <div class="spbar spbar--two">
     <a class="kengaku-btn" href="https://jimoto-syuusyoku.com/apply-nipponham-factory/?your-type=%E5%B7%A5%E5%A0%B4%E8%A6%8B%E5%AD%A6%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%81%AB%E5%8F%82%E5%8A%A0%E3%81%97%E3%81%9F%E3%81%84" target="_blank" rel="noopener noreferrer" data-track="apply" data-cta-pos="kengaku_spbar" data-company-id="29"><span>工場見学だけ</span><span>申し込む</span></a>
     <a class="pill-btn" href="https://jimoto-syuusyoku.com/apply-nipponham-factory/" target="_blank" rel="noopener noreferrer" data-track="apply" data-cta-pos="spbar" data-company-id="29">
-    最短1分で応募する    <span class="arw"><svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M10 1.5 14.5 6 10 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    応募する    <span class="arw"><svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M10 1.5 14.5 6 10 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a>
 </div>
 
