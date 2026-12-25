@@ -1579,35 +1579,107 @@ body.single-company, body[class*="company"] { background: #0B1E3D; }
   .ambx__photo img { width: 100%; max-width: none; height: auto; max-height: none; }
 }
 
-/* ---- スマホの最初の画面：探す欄を小さくして、宮本さんの顔と写真を見せる（12/24 晃輝さん） ----
-   写真は上から 470px の帯に固定。見出しは写真の上、探す欄は写真の下の端に少しかかる位置から */
+/* ============================================================
+   12/24 スマホの作り直し（求人サイト8つのスマホの構成のリサーチから）
+   ・宮本さんは紺の帯（横いっぱい）。見出しと探す欄は帯の下の白地に置き、重ねない
+   ・探す欄は「勤務地［選ぶ ›］」「職種［選ぶ ›］」の2行。押すと選ぶ画面が下から開く
+   ・2つ目の探す欄（求人を探すの段）は外し、職種から探す → エリアから探す → 新着の求人
+   パソコンでは出さない（前の版の控え：backup-v4sp-1224/）
+   ============================================================ */
+.v5-band, .v5-rows, .v5-browse, .v5-sheet { display: none; }
+.v5-clear { display: none; }
 @media (max-width: 780px) {
-  .hero__bg, .hero__shade { height: 470px !important; bottom: auto !important; }
+  .hero, .hero__frame { min-height: 0 !important; height: auto !important; }
+  .hero__bg, .hero__shade { display: none !important; }
   .hero__frame { background: #fff !important; }
-  .hero__inner { padding-top: 92px !important; padding-bottom: 18px !important; }
+  .hero__inner { min-height: 0 !important; height: auto !important; padding: 64px var(--sp-side, 20px) 20px !important; justify-content: flex-start !important; }
   .hero__tag { margin-bottom: 0; }
-  .hs { margin-top: 150px !important; padding: 12px 12px 10px !important; border-radius: 12px !important; box-shadow: 0 14px 30px -16px rgba(11, 30, 61, .45); }
-  .hs__head { font-size: 13px !important; margin-bottom: 8px !important; }
-  .hs__lbl { display: none !important; }
-  .hs__fields { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
-  .hs__fields > .hs__f:first-child { grid-column: auto !important; }
-  .hs__f select { height: 42px !important; font-size: 13.5px !important; }
-  /* くわしい職種は、職種を選んでから出す */
-  .hs__f--sub:has(select:disabled) { display: none !important; }
-  .hs__f--sub { grid-column: 1 / -1 !important; }
-  .hs__btn { height: 44px !important; font-size: 15px !important; }
-  /* こだわり・人気の条件は横に流す1行に */
-  .hs__chips, .v3-quick { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin-top: 8px !important; padding-bottom: 2px; }
+
+  /* 紺の帯と宮本さん */
+  .v5-band { display: block; position: relative; flex: none; align-self: stretch; width: calc(100% + 2 * var(--sp-side, 20px)); height: 212px; margin: 0 calc(-1 * var(--sp-side, 20px)) 20px; overflow: hidden;
+    background: radial-gradient(120% 100% at 80% 35%, #2a4f8a 0%, #12305F 48%, #0B1E3D 100%); }
+  .v5-band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #B8890F; }
+  .v5-band__photo { position: absolute; top: -56px; right: -40px; height: 330px; width: auto; max-width: none; }
+  .v5-band__txt { position: absolute; left: var(--sp-side, 20px); bottom: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .v5-band__lbl { align-self: flex-start; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; color: #0B1E3D; background: #E2B85A; border-radius: 3px; padding: 3px 8px; }
+  .v5-band__name { font-size: 12px; line-height: 1.55; color: rgba(255, 255, 255, .82); }
+  .v5-band__name b { font-size: 20px; color: #fff; letter-spacing: .08em; }
+
+  .hero__eyebrow.v3-eyebrow { margin-bottom: 8px !important; }
+  .hero__title.v3-title { font-size: 27px !important; line-height: 1.34 !important; }
+  .hero__tag { font-size: 13px !important; margin-top: 10px !important; }
+
+  /* 探す欄：2行＋検索する */
+  .hs { margin-top: 18px !important; width: 100% !important; padding: 14px 14px 12px !important; border-radius: 12px !important; box-shadow: 0 12px 28px -18px rgba(11, 30, 61, .45); }
+  .hs__head { font-size: 14px !important; margin-bottom: 10px !important; }
+  .hs__f { display: none !important; }
+  .hs__fields { grid-template-columns: 1fr !important; margin-top: 10px; gap: 0 !important; }
+  .hs__btn { grid-column: auto !important; height: 50px !important; font-size: 16px !important; justify-content: center; }
+  .v5-rows { display: flex; flex-direction: column; border: 1.5px solid rgba(11, 30, 61, .2); border-radius: 10px; overflow: hidden; background: #fff; }
+  .v5-row { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 52px; padding: 0 10px 0 12px;
+    background: #fff; border: 0; font: inherit; text-align: left; color: #0B1E3D; cursor: pointer; }
+  .v5-row + .v5-row { border-top: 1px solid rgba(11, 30, 61, .12); }
+  .v5-row__k { font-size: 12px; font-weight: 800; background: rgba(11, 30, 61, .07); border-radius: 5px; padding: 5px 0; text-align: center; }
+  .v5-row__v { font-size: 14.5px; font-weight: 700; color: #8A93A5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v5-row__v.on { color: #0B1E3D; }
+  .v5-row__go { display: flex; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 800; color: #12305F; }
+  .v5-row__go i { font-style: normal; font-size: 19px; line-height: 1; margin-top: -2px; }
+  .v5-row:has(.v5-row__v.on) .v5-row__go { font-size: 0; }
+  .v5-row:has(.v5-row__v.on) .v5-row__go i { font-size: 19px; }
+  /* こだわりは横に流す1行 */
+  .hs__chips, .v3-quick { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin-top: 10px !important; padding-bottom: 2px; }
   .hs__chips::-webkit-scrollbar, .v3-quick::-webkit-scrollbar { display: none; }
-  .hs__chip, .v3-quick a { flex: 0 0 auto; white-space: nowrap; font-size: 12px !important; padding: 5px 10px !important; }
+  .hs__chip, .v3-quick a { flex: 0 0 auto; white-space: nowrap; font-size: 12px !important; padding: 6px 11px !important; }
   .hs__chipslbl, .v3-quick b { flex: 0 0 auto; white-space: nowrap; }
-  .hs__about { margin-top: 10px !important; }
+  .hs__about { margin-top: 12px !important; }
+
+  /* 求人を探すの段：2つ目の探す欄は外し、職種 → エリア → 新着の求人 */
+  #jimoto-select .topsearch, #jimoto-select .sp-filterbtn { display: none !important; }
+  .v5-browse { display: block; margin-top: 4px; }
+  #jimoto-select.is-filtering .v5-browse { display: none; }
+  .v5-h { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; font-size: 17px; font-weight: 800; color: inherit; }
+  .v5-h::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: #B8890F; }
+  .v5-jobs, .v5-areas { border: 1px solid rgba(11, 30, 61, .14); border-radius: 12px; overflow: hidden; background: #fff; }
+  .v5-acc + .v5-acc { border-top: 1px solid rgba(11, 30, 61, .1); }
+  .v5-acc summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; font-size: 15px; font-weight: 800; color: #0B1E3D; cursor: pointer; }
+  .v5-acc summary::-webkit-details-marker { display: none; }
+  .v5-acc summary svg { flex: none; width: 38px; height: 38px; padding: 7px; border-radius: 9px; background: rgba(11, 30, 61, .07); color: #12305F; }
+  .v5-acc summary span { flex: 1; }
+  .v5-acc summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid #12305F; border-bottom: 2px solid #12305F; transform: rotate(45deg); margin: -4px 6px 0 0; }
+  .v5-acc[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+  .v5-opts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 14px; }
+  .v5-chip { font: inherit; font-size: 13px; font-weight: 700; color: #0B1E3D; background: #fff; border: 1.5px solid rgba(11, 30, 61, .2); border-radius: 999px; padding: 10px 14px; min-height: 40px; cursor: pointer; }
+  .v5-area { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 8px; padding: 11px 14px; }
+  .v5-area + .v5-area { border-top: 1px solid rgba(11, 30, 61, .1); }
+  .v5-area__r { font-size: 12.5px; font-weight: 800; color: #4A5468; }
+  .v5-area__p { display: flex; flex-wrap: wrap; gap: 6px; }
+  .v5-area__p .v5-chip { padding: 9px 16px; }
+  #jimoto-select .toprows { margin-top: 26px; }
+  /* 絞り込んだあとの「条件をクリア」 */
+  #jimoto-select.is-filtering .v5-clear { display: inline-block; margin-left: auto; font: inherit; font-size: 12.5px; font-weight: 800; color: #12305F !important; background: #fff; border: 1.5px solid rgba(11, 30, 61, .25); border-radius: 999px; padding: 6px 12px; }
+  #jimoto-select .topstatus { flex-wrap: wrap; gap: 8px; }
+
+  /* 下から開く選ぶ画面 */
+  .v5-sheet { display: block; position: fixed; inset: 0; z-index: 10000; }
+  .v5-sheet[hidden] { display: none; }
+  .v5-sheet__bg { position: absolute; inset: 0; background: rgba(11, 30, 61, .55); }
+  .v5-sheet__panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 82vh; display: flex; flex-direction: column; background: #fff; border-radius: 16px 16px 0 0; animation: v5up .2s ease-out; }
+  @keyframes v5up { from { transform: translateY(30px); opacity: .4; } to { transform: none; opacity: 1; } }
+  .v5-sheet__head { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 18px; border-bottom: 1px solid rgba(11, 30, 61, .12); font-size: 16px; color: #0B1E3D; }
+  .v5-sheet__x { width: 40px; height: 40px; border: 0; background: none; font-size: 28px; line-height: 1; color: #0B1E3D; cursor: pointer; }
+  .v5-sheet__body { overflow: auto; padding: 6px 16px 28px; }
+  .v5-sheet .v5-acc { border-top: 1px solid rgba(11, 30, 61, .1); }
+  .v5-sheet .v5-acc summary { padding-left: 0; padding-right: 0; }
+  .v5-sheet .v5-opts { padding: 0 0 12px; }
+  .v5-grp { margin: 16px 0 8px; font-size: 12px; font-weight: 800; color: #4A5468; }
+  .v5-opt { font: inherit; font-size: 14px; font-weight: 700; color: #0B1E3D; background: #F6F8FB; border: 1.5px solid rgba(11, 30, 61, .14); border-radius: 9px; padding: 10px 16px; text-align: left; cursor: pointer; }
+  .v5-opt.on { background: #0B1E3D; color: #fff; border-color: #0B1E3D; }
+  .v5-opt--all { width: 100%; margin: 10px 0 6px; }
+  .v5-opts--col { flex-direction: column; }
+  .v5-opts--col .v5-opt { width: 100%; }
+  html.v5-lock, html.v5-lock body { overflow: hidden; }
 }
-@media (max-width: 780px) {
-  /* 宮本さんは見出しの下の右側に置く（全面に敷くと顔が大きくなり、見出しと探す欄にかかるため） */
-  .hero__ambphoto { inset: auto !important; top: 138px !important; left: 0 !important; width: 100% !important; height: 360px !important; object-position: 66% 28% !important; }
-}
-</style></head>
+</style><style>@media (max-width: 780px) { .jimoto-select .v5-h { color: #fff; } }</style></head>
 <body class="archive post-type-archive post-type-archive-news wp-theme-jimoto-select page--news">
 
 <header class="header" id="siteHeader">
