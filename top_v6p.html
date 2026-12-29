@@ -2837,35 +2837,53 @@ body { background: #F2F5F9 !important; }
   .hero__eyebrow.v3-eyebrow { display: none !important; }
 }
 </style><style>/* ============================================================
-   12/28 晃輝さん：スマホの TOP の案2「写真」（案1 はバッジ＝v7-top.css のまま）
-   見出しは一番上のまま。その下に「文＋アンバサダーの名前」を左、宮本さんの切り抜きを右に並べる
-   顔に字が被らないよう、左の字は幅を 55% までにして字を小さくし、写真の顔は右の 45% に収める
-   写真の下は探す欄の上端に隠れる（胸から下は見せない）
+   12/29 晃輝さん：スマホの TOP の案2「写真」を作り直し（案1 はバッジ＝v7-top.css のまま）
+   宮本さんを大きく右に出し、見出し（小さめ）を顔の横に置く
+   その下に本番と同じ形のバッジ（丸い顔写真は入れない）→ その下に文 → 探す欄
+   写真の下のほうは白にとけて、文と探す欄の後ろに隠れる
+   大きさは画面の幅に合わせて伸び縮みする（375px で作り、320・414 で確かめる）
+   前の案2の控え：backup-v7p-1229/
    v7-top.css のあとに読む。パソコンは変えない
    ============================================================ */
 @media (max-width: 780px) {
-  .hero__amb { display: none !important; }
-  .hero__inner { padding-top: 92px !important; }
-  .hero__title.v3-title { font-size: 28px !important; line-height: 1.38 !important; margin-bottom: 0 !important; }
+  .hero__inner { position: relative; padding-top: 116px !important; }
 
-  /* 文＋名前（左）と写真（右）の段。v5-band を作り替えて使う */
-  .v5-band { order: 3; display: block !important; position: relative; align-self: stretch; width: auto !important; height: 196px !important;
-    margin: 6px calc(-1 * var(--sp-side, 20px)) -26px 0 !important; overflow: hidden; background: none !important; z-index: 0; }
-  .v5-band::before { content: ""; position: absolute; right: -10%; top: 4px; width: 62%; aspect-ratio: 1; border-radius: 50%;
-    background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(255, 255, 255, .85) 40%, rgba(226, 233, 244, 0) 70%); }
-  .v5-band::after { display: none !important; }
-  .v5-band__photo { position: absolute; top: -50px !important; right: -26px !important; height: 270px !important; width: auto; max-width: none; }
-  .v5-band__txt { position: absolute; left: 0 !important; right: auto; top: 12px !important; bottom: 40px !important; width: calc((100% - var(--sp-side, 20px)) * .55);
-    display: flex; flex-direction: column; justify-content: space-between; gap: 0 !important; }
-  .v5-band__lbl { font-size: 10px !important; padding: 2px 7px !important; }
-  .v5-band__name { font-size: 10.5px !important; line-height: 1.5 !important; color: #4A5568 !important; }
-  .v5-band__name b { font-size: 15px !important; color: #0B1E3D !important; letter-spacing: .06em; }
+  /* 写真：v5-band を写真だけの入れ物にして、右上に敷く */
+  .v5-band { display: block !important; position: absolute !important; z-index: 0; pointer-events: none;
+    --u: min(1vw, 4.2px); top: calc(150px - 43.5 * var(--u)); right: calc(-28.3 * var(--u)); width: calc(164 * var(--u)) !important; height: calc(109.4 * var(--u)) !important; margin: 0 !important;
+    background: none !important; overflow: visible;
+    -webkit-mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, .35) 74%, transparent 86%);
+            mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, .35) 74%, transparent 86%); }
+  .v5-band::before, .v5-band::after { display: none !important; }
+  .v5-band__photo { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none; object-fit: contain; }
+  .v5-band__txt { display: none !important; }
 
-  /* 文は写真の段の左上に（スマホだけの写し .v8-tag。元の .hero__tag は隠す） */
-  .hero__tag { display: none !important; }
-  .v8-tag { margin: 0; font-size: 12.5px; line-height: 1.7; color: #33415C; font-weight: 500; }
-  .v8-who { display: flex; flex-direction: column; gap: 4px; }
-  .hs { order: 4; position: relative; z-index: 2; }
+  /* 見出し：顔の横に。小さめにして左の列に収める */
+  .hero__title.v3-title { order: 1; position: relative; z-index: 1; align-self: flex-start; max-width: 60vw;
+    font-size: clamp(19px, 6.1vw, 25px) !important; line-height: 1.42 !important; margin: 0 !important; }
+
+  .hero__title.v3-title em { white-space: nowrap; }
+
+  /* バッジ：本番と同じ白い札。丸い顔写真は入れない */
+  .hero__amb { order: 2; position: relative; z-index: 1; display: inline-flex !important; align-self: flex-start; margin: 18px 0 0 !important;
+    padding: 7px 16px !important; gap: 0 !important; background: rgba(255, 255, 255, .96) !important;
+    border: 1px solid rgba(11, 30, 61, .16) !important; border-radius: 999px; box-shadow: 0 8px 18px -10px rgba(11, 30, 61, .4); }
+  .hero__amb__face, .hero__amb__mark { display: none !important; }
+  .hero__amb__label { font-size: 9.5px !important; letter-spacing: .14em; color: #8A6A1E !important; }
+  .hero__amb__name { font-size: 11.5px !important; color: #0B1E3D !important; white-space: nowrap; }
+
+  /* 文：バッジの下に */
+  .hero__tag { order: 3; position: relative; z-index: 1; display: block !important; margin: 14px 0 0 !important;
+    font-size: 13.5px !important; line-height: 1.75 !important; color: #33415C !important; font-weight: 600;
+    text-shadow: 0 0 6px #fff, 0 0 2px #fff; }
+  .hs { order: 4; position: relative; z-index: 2; margin-top: 18px !important; }
+
+  /* 340px 以下：札を少し詰めて顎に触れないように */
+  @media (max-width: 340px) {
+    .hero__amb { padding: 6px 12px !important; }
+    .hero__amb__label { font-size: 9px !important; letter-spacing: .1em; }
+    .hero__amb__name { font-size: 10.5px !important; }
+  }
 }
 </style></head>
 <body class="home wp-singular page-template-default page page-id-21 wp-theme-jimoto-select page--top page--companies">
@@ -2920,7 +2938,7 @@ body { background: #F2F5F9 !important; }
       <img src="https://jimoto-syuusyoku.com/wp-content/themes/jimoto-select/assets/img/fv-slide-monozukuri.webp?ver=0.27.14" alt="工場で働く作業着姿の社員たち">
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
-    <div class="hero__inner"><div class="v5-band" aria-hidden="false"><img class="v5-band__photo" src="https://jimoto-syuusyoku.com/wp-content/themes/jimoto-select/assets/img/fv-slide-ambassador-cutout.webp?ver=0.27.14" alt="公式アンバサダーの宮本和知氏"><div class="v5-band__txt"><p class="v8-tag">職場の様子や働く人の声を確かめて、会員登録なしで応募できます。</p><span class="v8-who"><span class="v5-band__lbl">公式アンバサダー</span><span class="v5-band__name">元読売ジャイアンツ<br><b>宮本 和知</b> 氏</span></span></div></div>
+    <div class="hero__inner"><div class="v5-band" aria-hidden="false"><img class="v5-band__photo" src="https://jimoto-syuusyoku.com/wp-content/themes/jimoto-select/assets/img/fv-slide-ambassador-cutout.webp?ver=0.27.14" alt="公式アンバサダーの宮本和知氏"><div class="v5-band__txt"><span class="v5-band__lbl">公式アンバサダー</span><span class="v5-band__name">元読売ジャイアンツ<br><b>宮本 和知</b> 氏</span></div></div>
             <p class="hero__eyebrow v3-eyebrow">製造業の求人サイト</p>
 
             <div class="hero__amb">
